@@ -50,15 +50,48 @@ def tweet(text,photo,fx,fy,i,n,name):
     ih=H-y-110; p=rounded(place(photo,W-140,ih,fx,fy),28); im.paste(p,(70,y),p)
     pagenum(d,i,n); im.save(OUT+name,quality=93)
 
-# ---------- POST (12h) escada de ofertas - médicos emagrecimento/hormônio
+# ---------- POST (12h) escada de ofertas v2 - ganchos fortes, texto curto, escada gráfica
 n=6
-dark_cover(ph['consult'],.5,.35,'ESCADA DE OFERTAS','Seu Instagram só oferece *consulta.* Quem ainda não está pronto vai embora.','Os 4 degraus que levam o seguidor do primeiro post até o acompanhamento. Pra médicos de emagrecimento e saúde hormonal.',1,n,'escada_1.jpg')
-light_step(1,'Degrau 1 · Conteúdo gratuito','O que *educa* antes de qualquer venda.','Posts, lives e um material gratuito, como um guia de perguntas pra levar na primeira consulta. É aqui que o seguidor descobre que você explica bem.','Educação em saúde, sim. Promessa de resultado, *nunca.*',2,n,'escada_2.jpg')
-light_step(2,'Degrau 2 · Baixo compromisso','Uma aula ou encontro em *grupo.*','Online, gratuita ou de valor simbólico, mostrando como funciona o acompanhamento no seu consultório: como é a primeira consulta, o que você avalia, quanto tempo dura.','Quem assiste chega na consulta já *confiando* no seu método.',3,n,'escada_3.jpg')
-light_step(3,'Degrau 3 · A consulta','A consulta com o *caminho* explicado.','Uma página de agendamento que diz como funciona, quanto dura, se é presencial ou online e, se você quiser, o valor: a Resolução CFM nº 2.336/2023 permite divulgar.','Consulta sem explicação parece cara. Com explicação, parece *clara.*',4,n,'escada_4.jpg')
-light_step(4,'Degrau 4 · Acompanhamento','Acompanhamento como *programa,* não retorno avulso.','Retornos, canal de dúvidas no horário combinado, avaliações periódicas e material de apoio. Com nome, começo, meio e fim.','Programa com método, sim. Pacote com resultado garantido, *vedado.*',5,n,'escada_5.jpg')
-im,d=dark_text('Seu perfil hoje tem *quantos* degraus?','Comenta ESCADA que eu te mando o modelo de escada de ofertas pra consultório de emagrecimento e saúde hormonal.',6,n,'x',cta='Comenta ESCADA')
-im.save(OUT+'escada_6.jpg',quality=93)
+def stairs(d,x0,yb,active,sw=150,sh=95,on=YEL,off=(222,219,210),lab=None):
+    for k in range(4):
+        x=x0+k*sw; top=yb-sh*(k+1)
+        c=on if (active=='all' or k==active) else off
+        d.rectangle((x,top,x+sw-8,yb),fill=c)
+        if lab: d.text((x+18,top+16),str(k+1),font=F(INTER_B,30),fill=BLACK if c==on else lab)
+
+def cover2(photo,name):
+    im=Image.new('RGB',(W,H),BLACK); im.paste(place(photo,W,820,.5,.35),(0,0))
+    im=im.convert('RGBA'); im.alpha_composite(grad(W,H,380,820)); im.alpha_composite(grad(W,160,0,160,a0=170,a1=0)); d=ImageDraw.Draw(im)
+    handle(d,(200,200,200))
+    y=pill(d,(70,800),'PRA MÉDICOS DE EMAGRECIMENTO E HORMÔNIO',size=22)+30
+    y=draw_rich(d,(70,y),'Você só vende consulta.',F(LORA_B,92),W-140,(255,255,255),lh=1.05)+6
+    draw_rich(d,(70,y),'*Por isso não vende.*',F(LORA_B,92),W-140,(255,255,255),lh=1.05)
+    d.text((70,H-95),'Arrasta  →',font=F(INTER_SB,26),fill=YEL); pagenum(d,1,n,(170,170,170))
+    im.convert('RGB').save(OUT+name,quality=93)
+
+def step2(k,label,title,body,i,name):
+    im=Image.new('RGB',(W,H),OFF); d=ImageDraw.Draw(im); handle(d)
+    d.text((70,150),f'DEGRAU {k+1} DE 4',font=F(INTER_B,24),fill=YEL_D)
+    d.text((70,190),label,font=F(INTER_B,40),fill=BLACK)
+    y=draw_rich(d,(70,300),title,F(LORA_B,104),W-140,BLACK,hlc=YEL_D,lh=1.04)+40
+    d.line((70,y,170,y),fill=BLACK,width=4); y+=40
+    draw_rich(d,(70,y),body,F(INTER,36),W-200,(60,60,60),hlc=YEL_D,lh=1.38)
+    stairs(d,W-70-4*150,H-110,k,on=BLACK,off=(225,222,213))
+    d.rectangle((W-70-4*150+k*150,H-110-95*(k+1),W-70-4*150+k*150+142,H-110-95*(k+1)+14),fill=YEL)
+    pagenum(d,i,n); im.save(OUT+name,quality=93)
+
+cover2(ph['consult'],'escada_1.jpg')
+step2(0,'Conteúdo grátis','Primeiro, *ensine.*','Post, live e um guia gratuito. Educa sem prometer resultado.',2,'escada_2.jpg')
+step2(1,'Aula em grupo','Depois, *aproxime.*','Uma aula online mostrando como é o seu acompanhamento.',3,'escada_3.jpg')
+step2(2,'Consulta','Aí sim, a *consulta.*','Com página que explica formato, duração e como agendar.',4,'escada_4.jpg')
+step2(3,'Acompanhamento','E por fim, o *programa.*','Começo, meio e fim. Método, nunca resultado garantido.',5,'escada_5.jpg')
+im=Image.new('RGB',(W,H),BLACK); d=ImageDraw.Draw(im); handle(d,(130,130,130))
+stairs(d,70,700,'all',sw=235,sh=120,lab=BLACK)
+y=draw_rich(d,(70,770),'Quantos degraus o *seu* perfil tem?',F(LORA_B,76),W-140,(255,255,255),lh=1.08)+40
+f=F(INTER_B,34); t='Comenta ESCADA'; tw=d.textlength(t,font=f)
+d.rounded_rectangle((70,y,70+tw+70,y+90),radius=45,fill=YEL); d.text((105,y+24),t,font=f,fill=BLACK)
+d.text((70,y+120),'e recebe o modelo pro seu consultório.',font=F(INTER,30),fill=(200,200,200))
+pagenum(d,6,n,(130,130,130)); im.save(OUT+'escada_6.jpg',quality=93)
 
 # ---------- STORY 1080x1920
 SH=1920
@@ -72,7 +105,7 @@ def story_photo(photo,fx,fy,tag,title,sub,name):
     y=draw_rich(d,(70,y),title,ft,W-140,(255,255,255),lh=1.14)+30
     draw_rich(d,(70,y),sub,fs,W-140,(200,200,200),lh=1.4)
     im.convert('RGB').save(OUT+name,quality=93)
-story_photo(ph['consult'],.5,.35,'HOJE 12H','Médico de emagrecimento: seu perfil tem *degraus* ou só a porta da consulta?','Os 4 degraus da escada de ofertas, dentro da Resolução CFM nº 2.336/2023. Ativa o sininho no meu perfil.','story_0212.jpg')
+story_photo(ph['consult'],.5,.35,'HOJE 12H · MÉDICOS','Você só vende consulta. *Por isso não vende.*','Os 4 degraus que faltam no seu perfil. Ativa o sininho.','story_0212.jpg')
 fs=['escada_%d.jpg'%i for i in range(1,7)]+['story_0212.jpg']
 ims=[Image.open(OUT+f) for f in fs]; ims=[i.resize((int(i.width*400/i.height),400)) for i in ims]
 sh=Image.new('RGB',(sum(i.width for i in ims)+10*len(ims),400),'white'); x=0
