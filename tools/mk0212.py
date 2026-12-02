@@ -3,7 +3,8 @@ from base import *
 S='/tmp/claude-0/-home-claude-matheusdantas-site/f6fefbd8-b37b-5f2a-874b-c1416d5565c0/scratchpad'
 OUT=S+'/out/'; import os; os.makedirs(OUT,exist_ok=True)
 W,H=1080,1350
-ph={k:Image.open(f'{S}/stock/{k}.jpg').convert('RGB') for k in ['consult']}
+ph={k:Image.open(f'{S}/stock/{k}.jpg').convert('RGB') for k in ['consult','video','aula','plano']}
+ph['cansada']=Image.open(f'{S}/stock/cansada.png').convert('RGB').resize((1224,816),Image.LANCZOS).filter(ImageFilter.UnsharpMask(2,60,2))
 HDR=Image.open('/home/claude/matheusdantas-site/posts/personal_1.jpg').crop((0,150,1080,275))
 
 def dark_cover(photo,fx,fy,tag,title,sub,i,n,name,h=H,photo_h=None):
@@ -60,7 +61,7 @@ def stairs(d,x0,yb,active,sw=150,sh=95,on=YEL,off=(222,219,210),lab=None):
         if lab: d.text((x+18,top+16),str(k+1),font=F(INTER_B,30),fill=BLACK if c==on else lab)
 
 def cover2(photo,name):
-    im=Image.new('RGB',(W,H),BLACK); im.paste(place(photo,W,820,.5,.35),(0,0))
+    im=Image.new('RGB',(W,H),BLACK); im.paste(place(photo,W,820,.42,.3),(0,0))
     im=im.convert('RGBA'); im.alpha_composite(grad(W,H,380,820)); im.alpha_composite(grad(W,160,0,160,a0=170,a1=0)); d=ImageDraw.Draw(im)
     handle(d,(200,200,200))
     y=pill(d,(70,800),'PRA MÉDICOS DE EMAGRECIMENTO E HORMÔNIO',size=22)+30
@@ -69,22 +70,23 @@ def cover2(photo,name):
     d.text((70,H-95),'Arrasta  →',font=F(INTER_SB,26),fill=YEL); pagenum(d,1,n,(170,170,170))
     im.convert('RGB').save(OUT+name,quality=93)
 
-def step2(k,label,title,body,i,name):
+def step2(k,label,title,body,i,name,photo,fx=.5,fy=.4):
     im=Image.new('RGB',(W,H),OFF); d=ImageDraw.Draw(im); handle(d)
-    d.text((70,150),f'DEGRAU {k+1} DE 4',font=F(INTER_B,24),fill=YEL_D)
-    d.text((70,190),label,font=F(INTER_B,40),fill=BLACK)
-    y=draw_rich(d,(70,300),title,F(LORA_B,104),W-140,BLACK,hlc=YEL_D,lh=1.04)+40
-    d.line((70,y,170,y),fill=BLACK,width=4); y+=40
-    draw_rich(d,(70,y),body,F(INTER,36),W-200,(60,60,60),hlc=YEL_D,lh=1.38)
-    stairs(d,W-70-4*150,H-110,k,on=BLACK,off=(225,222,213))
-    d.rectangle((W-70-4*150+k*150,H-110-95*(k+1),W-70-4*150+k*150+142,H-110-95*(k+1)+14),fill=YEL)
+    p=rounded(place(photo,W-140,600,fx,fy),28); im.paste(p,(70,110),p)
+    pill(d,(100,650),f'DEGRAU {k+1} DE 4 · {label.upper()}',size=22)
+    y=draw_rich(d,(70,770),title,F(LORA_B,92),W-140,BLACK,hlc=YEL_D,lh=1.04)+30
+    draw_rich(d,(70,y),body,F(INTER,34),W-460,(60,60,60),hlc=YEL_D,lh=1.38)
+    sw,sh=80,52; x0=W-70-4*sw; yb=H-100
+    for j in range(4):
+        d.rectangle((x0+j*sw,yb-sh*(j+1),x0+j*sw+sw-6,yb),fill=BLACK if j==k else (225,222,213))
+    d.rectangle((x0+k*sw,yb-sh*(k+1),x0+k*sw+sw-6,yb-sh*(k+1)+10),fill=YEL)
     pagenum(d,i,n); im.save(OUT+name,quality=93)
 
-cover2(ph['consult'],'escada_1.jpg')
-step2(0,'Conteúdo grátis','Primeiro, *ensine.*','Post, live e um guia gratuito. Educa sem prometer resultado.',2,'escada_2.jpg')
-step2(1,'Aula em grupo','Depois, *aproxime.*','Uma aula online mostrando como é o seu acompanhamento.',3,'escada_3.jpg')
-step2(2,'Consulta','Aí sim, a *consulta.*','Com página que explica formato, duração e como agendar.',4,'escada_4.jpg')
-step2(3,'Acompanhamento','E por fim, o *programa.*','Começo, meio e fim. Método, nunca resultado garantido.',5,'escada_5.jpg')
+cover2(ph['cansada'],'escada_1.jpg')
+step2(0,'Conteúdo grátis','Primeiro, *ensine.*','Post, live e um guia gratuito. Educa sem prometer resultado.',2,'escada_2.jpg',ph['video'],.5,.3)
+step2(1,'Aula em grupo','Depois, *aproxime.*','Uma aula online mostrando como é o seu acompanhamento.',3,'escada_3.jpg',ph['aula'],.5,.4)
+step2(2,'Consulta','Aí sim, a *consulta.*','Com página que explica formato, duração e como agendar.',4,'escada_4.jpg',ph['consult'],.5,.35)
+step2(3,'Acompanhamento','E por fim, o *programa.*','Começo, meio e fim. Método, nunca resultado garantido.',5,'escada_5.jpg',ph['plano'],.5,.4)
 im=Image.new('RGB',(W,H),BLACK); d=ImageDraw.Draw(im); handle(d,(130,130,130))
 stairs(d,70,700,'all',sw=235,sh=120,lab=BLACK)
 y=draw_rich(d,(70,770),'Quantos degraus o *seu* perfil tem?',F(LORA_B,76),W-140,(255,255,255),lh=1.08)+40
