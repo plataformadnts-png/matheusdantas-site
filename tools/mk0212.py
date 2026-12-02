@@ -107,7 +107,7 @@ def story_photo(photo,fx,fy,tag,title,sub,name):
     y=draw_rich(d,(70,y),title,ft,W-140,(255,255,255),lh=1.14)+30
     draw_rich(d,(70,y),sub,fs,W-140,(200,200,200),lh=1.4)
     im.convert('RGB').save(OUT+name,quality=93)
-story_photo(ph['consult'],.5,.35,'HOJE 12H · MÉDICOS','Você só vende consulta. *Por isso não vende.*','Os 4 degraus que faltam no seu perfil. Ativa o sininho.','story_0212.jpg')
+story_photo(ph['consult'],.5,.35,'NOVO NO FEED · MÉDICOS','Você só vende consulta. *Por isso não vende.*','Os 4 degraus que faltam no seu perfil. Toca no post e comenta ESCADA.','story_0212.jpg')
 fs=['escada_%d.jpg'%i for i in range(1,7)]+['story_0212.jpg']
 ims=[Image.open(OUT+f) for f in fs]; ims=[i.resize((int(i.width*400/i.height),400)) for i in ims]
 sh=Image.new('RGB',(sum(i.width for i in ims)+10*len(ims),400),'white'); x=0
