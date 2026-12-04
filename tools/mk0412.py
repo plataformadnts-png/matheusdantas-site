@@ -79,5 +79,5 @@ tw('Passo 2: cola isso no ChatGPT ou no Claude.',3,n,'prompt_3.jpg',quote='"Sou 
 tw('Passo 3: revisa tudo.\n\nA IA escreve, mas quem assina é você. Corta promessa, número na balança e qualquer frase que soe como garantia.\n\nInformar, sim. Garantir, *nunca.*',4,n,'prompt_4.jpg')
 tw('Passo 4: uma pergunta por post, dois posts por semana.\n\nResponde a mesma dúvida em carrossel e em vídeo curto. O paciente vê duas vezes e lembra de quem respondeu.\n\nConstância pesa mais que *volume.*',5,n,'prompt_5.jpg')
 tw('Quer o prompt completo, com 5 formatos de post e o checklist de revisão pro CFM?\n\nComenta *PROMPT* que eu te mando.',6,n,'prompt_6.jpg',foot='Resolução CFM nº 2.336/2023: informar, nunca garantir resultado.')
-tw('Médico de emagrecimento e hormônio: hoje às 12h sai o prompt que transforma as perguntas do consultório em *um mês de conteúdo.*',0,0,'story_0412.jpg',photo=m,fx=.5,fy=.3,h=1920,foot='Ativa o sininho no meu perfil.')
+tw('Médico de emagrecimento e hormônio: hoje às 18h sai o prompt que transforma as perguntas do consultório em *um mês de conteúdo.*',0,0,'story_0412.jpg',photo=m,fx=.5,fy=.3,h=1920,foot='Ativa o sininho no meu perfil.')
 print('done')
