@@ -50,26 +50,34 @@ def tweet(text,photo,fx,fy,i,n,name):
     ih=H-y-110; p=rounded(place(photo,W-140,ih,fx,fy),28); im.paste(p,(70,y),p)
     pagenum(d,i,n); im.save(OUT+name,quality=93)
 
-# ---------- POST 12h Prompt da semana (médicos)
-n=6; m=ph['medica']
-dark_cover(m,.5,.3,'PROMPT DA SEMANA','As 10 perguntas que seus pacientes repetem viram *um mês* de conteúdo.','Prompt pronto pra copiar. Pra médicos de emagrecimento e saúde hormonal, dentro da Resolução CFM nº 2.336/2023.',1,n,'prompt_1.jpg')
-light_step(1,'Passo 1 · Antes do prompt','Anote as *perguntas* que você mais responde.','Durante uma semana, anote as dúvidas que se repetem no consultório e no direct. Sem nome e sem dado de paciente: só a pergunta.','A pauta que atrai paciente já está na sua *agenda.*',2,n,'prompt_2.jpg')
-light_step(2,'Passo 2 · O prompt','Cole isso no ChatGPT ou no *Claude:*','"Sou médico(a) de [especialidade] e atendo [perfil de paciente]. Estas são as 10 perguntas que mais ouço: [lista]. Transforme cada uma em um post educativo para o Instagram, com título, 3 tópicos e uma chamada para comentar. Não prometa resultado, não cite nome comercial de medicamento e não use antes e depois."',None,3,n,'prompt_3.jpg')
-light_step(3,'Passo 3 · Revise','A IA escreve. A *responsabilidade* é sua.','Leia cada post como se o conselho estivesse lendo junto. Corte promessa, número na balança e qualquer frase que soe como garantia. Ajuste pro jeito que você fala na consulta.','Informar, sim. Garantir, *nunca.*',4,n,'prompt_4.jpg')
-light_step(4,'Passo 4 · Organize','Uma pergunta por post, *dois* posts por semana.','10 perguntas rendem 5 semanas de feed. Responda a mesma dúvida em carrossel e em vídeo curto: o paciente vê duas vezes e lembra de quem respondeu.','Constância pesa mais que *volume.*',5,n,'prompt_5.jpg')
-im,d=dark_text('Quer o prompt completo, *com as variações?*','Comenta PROMPT que eu te mando a versão com 5 formatos de post e o checklist de revisão pro CFM.',6,n,'x',cta='Comenta PROMPT')
-im.save(OUT+'prompt_6.jpg',quality=93)
+# ---------- POST 12h Prompt da semana (médicos) - estética tweet
+def tw(text,i,n,name,photo=None,fx=.5,fy=.5,quote=None,h=H,foot=None):
+    im=Image.new('RGB',(W,h),OFF); d=ImageDraw.Draw(im)
+    ft=F(INTER,44); fq=F(INTER,31)
+    th=measure(d,text,ft,W-140,1.4)
+    extra=0
+    if photo is not None: extra=40+600
+    if quote: qh=measure(d,quote,fq,W-220,1.45); extra=40+qh+80
+    if foot: extra+=60
+    tot=125+40+th+extra
+    y0=max(60,(h-tot)//2-20)
+    im.paste(HDR,(0,y0)); d=ImageDraw.Draw(im)
+    y=draw_rich(d,(70,y0+165),text,ft,W-140,(20,20,20),hlc=YEL_D,lh=1.4)+40
+    if photo is not None:
+        p=rounded(place(photo,600,600,fx,fy),28); im.paste(p,(70,y),p); y+=600
+    if quote:
+        d.rounded_rectangle((70,y,W-70,y+qh+80),radius=24,outline=(205,203,195),width=2,fill=(252,251,248))
+        draw_rich(d,(110,y+40),quote,fq,W-220,(45,45,45),hlc=YEL_D,lh=1.45); y+=qh+80
+    if foot: d.text((70,y+30),foot,font=F(INTER,26),fill=(130,130,130))
+    if n: pagenum(d,i,n,H=h)
+    im.save(OUT+name,quality=93)
 
-# ---------- STORY 1080x1920
-SH=1920
-def story_photo(photo,fx,fy,tag,title,sub,name):
-    im=Image.new('RGB',(W,SH),BLACK); p=place(photo,W,1300,fx,fy); im.paste(p,(0,0))
-    im=im.convert('RGBA'); im.alpha_composite(grad(W,SH,500,1250)); im.alpha_composite(grad(W,260,0,260,a0=170,a1=0)); d=ImageDraw.Draw(im)
-    d.text((70,140),'@matheusdantasdesigner',font=F(INTER_SB,24),fill=(220,220,220))
-    ft=F(LORA_B,70); fs=F(INTER,30)
-    y=1180; y=pill(d,(70,y),tag,size=24)+34
-    y=draw_rich(d,(70,y),title,ft,W-140,(255,255,255),lh=1.14)+30
-    draw_rich(d,(70,y),sub,fs,W-140,(200,200,200),lh=1.4)
-    im.convert('RGB').save(OUT+name,quality=93)
-story_photo(m,.5,.3,'HOJE 12H','Médico de emagrecimento e hormônio: o *prompt* que vira um mês de conteúdo.','Pronto pra copiar. Comenta PROMPT no post.','story_0412.jpg')
+n=6; m=ph['medica']
+tw('Seu paciente já te entregou a pauta do mês inteiro.\n\nVocê só não *anotou.*',1,n,'prompt_1.jpg',photo=m,fx=.5,fy=.3)
+tw('Passo 1: durante uma semana, anota as perguntas que mais se repetem no consultório e no direct.\n\nSem nome, sem dado de paciente. Só a pergunta.\n\n10 perguntas = *5 semanas de feed.*',2,n,'prompt_2.jpg')
+tw('Passo 2: cola isso no ChatGPT ou no Claude.',3,n,'prompt_3.jpg',quote='"Sou médico(a) de [especialidade] e atendo [perfil de paciente]. Estas são as 10 perguntas que mais ouço: [lista]. Transforme cada uma em um post educativo para o Instagram, com título, 3 tópicos e uma chamada para comentar. Não prometa resultado, não cite nome comercial de medicamento e não use antes e depois."')
+tw('Passo 3: revisa tudo.\n\nA IA escreve, mas quem assina é você. Corta promessa, número na balança e qualquer frase que soe como garantia.\n\nInformar, sim. Garantir, *nunca.*',4,n,'prompt_4.jpg')
+tw('Passo 4: uma pergunta por post, dois posts por semana.\n\nResponde a mesma dúvida em carrossel e em vídeo curto. O paciente vê duas vezes e lembra de quem respondeu.\n\nConstância pesa mais que *volume.*',5,n,'prompt_5.jpg')
+tw('Quer o prompt completo, com 5 formatos de post e o checklist de revisão pro CFM?\n\nComenta *PROMPT* que eu te mando.',6,n,'prompt_6.jpg',foot='Resolução CFM nº 2.336/2023: informar, nunca garantir resultado.')
+tw('Médico de emagrecimento e hormônio: hoje às 12h sai o prompt que transforma as perguntas do consultório em *um mês de conteúdo.*',0,0,'story_0412.jpg',photo=m,fx=.5,fy=.3,h=1920,foot='Ativa o sininho no meu perfil.')
 print('done')
