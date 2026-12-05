@@ -3,7 +3,7 @@ from base import *
 S='/tmp/claude-0/-home-claude-matheusdantas-site/76230ea3-24c7-5ae1-8b26-728682cac380/scratchpad'
 OUT=S+'/out/'; import os; os.makedirs(OUT,exist_ok=True)
 W,H=1080,1350
-ph={k:Image.open(f'{S}/stock/{k}.jpg').convert('RGB') for k in ['medphone']}
+ph={k:Image.open(f'{S}/stock/{k}.jpg').convert('RGB') for k in ['medphone','nutri','sofa','phone','latina','results','clip']}
 HDR=Image.open('/home/claude/matheusdantas-site/posts/personal_1.jpg').crop((0,150,1080,275))
 
 def dark_cover(photo,fx,fy,tag,title,sub,i,n,name,h=H,photo_h=None):
@@ -61,31 +61,31 @@ def story_photo(photo,fx,fy,tag,title,sub,name):
     draw_rich(d,(70,y),sub,fs,W-140,(200,200,200),lh=1.4)
     im.convert('RGB').save(OUT+name,quality=93)
 
-FS=F(LORA_R,60)
-def tw(text,i,n,name,photo=None):
+def tw(text,i,n,name,photo=None,fx=.5,fy=.4):
     im=Image.new('RGB',(W,H),OFF); im.paste(HDR,(0,40)); d=ImageDraw.Draw(im)
     if photo is not None:
-        y=draw_rich(d,(90,300),text,FS,W-180,(20,20,20),hlc=(20,20,20),lh=1.22)+70
-        im.paste(place(photo,W-180,int((W-180)*.56),.5,.4),(90,y))
+        f=F(LORA_R,50); y=draw_rich(d,(90,250),text,f,W-180,(20,20,20),hlc=(20,20,20),lh=1.22)+50
+        ih=H-y-90; p=rounded(place(photo,W-180,ih,fx,fy),24); im.paste(p,(90,y),p)
     else:
-        th=measure(d,text,FS,W-180,1.22); draw_rich(d,(90,max(300,(H-th)//2+40)),text,FS,W-180,(20,20,20),hlc=(20,20,20),lh=1.22)
+        f=F(LORA_R,60); th=measure(d,text,f,W-180,1.22); draw_rich(d,(90,max(300,(H-th)//2+40)),text,f,W-180,(20,20,20),hlc=(20,20,20),lh=1.22)
     im.save(OUT+name,quality=93)
+cov=Image.open('/root/.claude/uploads/76230ea3-24c7-5ae1-8b26-728682cac380/83017bc6-image.png').convert('RGB')
+place(cov,W,H,.5,.5).save(OUT+'agenda_1.jpg',quality=94)
 T=[
-'7 coisas que impedem seu consultório de ter agenda cheia pelo Instagram.',
-'Você posta toda semana, tem seguidor novo, recebe elogio nos comentários.\n\nMas, quando olha a agenda, os horários continuam vagos.\n\nExistem gargalos que estão travando o seu perfil.',
-'1. Sua bio não diz quem você atende.\n\n"Médica | Amo cuidar de pessoas" não faz ninguém parar.\n\nO paciente precisa se reconhecer na primeira linha.',
-'2. O direct fica sem resposta.\n\nA pessoa pergunta, espera dois dias e marca com quem respondeu primeiro.\n\nA consulta morre no silêncio da caixa de mensagens.',
-'3. Você só posta conteúdo técnico.\n\nO paciente aprende com você, mas não descobre como é ser atendido por você.\n\nInformação ele acha em qualquer lugar.',
-'4. Sua identidade parece improvisada.\n\nCada post com uma fonte, uma cor, um template.\n\nO paciente não sabe explicar, mas sente que parece mais barato.',
-'5. Ninguém vê o seu processo.\n\nComo é a primeira consulta, quanto tempo dura, como é o acompanhamento.\n\nQuem não enxerga o caminho tem medo de começar.',
-'6. A consulta é apresentada só pelo preço.\n\nSem explicar o que está incluído, o paciente compara a única coisa que entende.\n\nE a conversa vira pedido de desconto.',
-'7. Nenhum post diz o próximo passo.\n\nO paciente salva, pensa "um dia eu marco" e esquece.\n\nTodo post precisa de uma porta.',
-'Mais seguidor não resolve gargalo.\n\nAntes de investir em tráfego, arrume o caminho que o paciente percorre até agendar.\n\nComenta AGENDA que eu te mando o checklist dos 7 pontos.',
+('Você posta toda semana, ganha seguidor, recebe elogio nos comentários.\n\nMas o paciente chega até você, olha o perfil e marca com outro médico.\n\nExistem 7 motivos pra isso acontecer.',None),
+('1. Sua bio não diz quem você atende.\n\nO paciente precisa se reconhecer na primeira linha. Se não se reconhece, volta pro feed.','sofa'),
+('2. O direct fica sem resposta.\n\nA pessoa pergunta, espera dois dias e marca com quem respondeu primeiro.','medphone'),
+('3. Você só posta conteúdo técnico.\n\nEle aprende com você, mas não descobre como é ser atendido por você.','nutri'),
+('4. Sua identidade parece improvisada.\n\nCada post de um jeito. O paciente sente que parece mais barato.','clip'),
+('5. Ninguém vê o seu processo.\n\nQuem não sabe como é a primeira consulta tem medo de começar.','latina'),
+('6. A consulta é apresentada só pelo preço.\n\nSem explicar o que está incluído, a conversa vira pedido de desconto.','results'),
+('7. Nenhum post diz o próximo passo.\n\nO paciente salva, pensa "um dia eu marco" e esquece.','phone'),
+('Mais seguidor não resolve isso.\n\nAntes de investir em tráfego, arrume o caminho que o paciente percorre até agendar com você.\n\nComenta AGENDA que eu te mando o checklist dos 7 pontos.',None),
 ]
-n=len(T)
-for k,t in enumerate(T): tw(t,k+1,n,'agenda_%d.jpg'%(k+1),ph['medphone'] if k==0 else None)
+n=len(T)+1
+for k,(t,p) in enumerate(T): tw(t,k+2,n,'agenda_%d.jpg'%(k+2),ph[p] if p else None)
 from PIL import Image as I
 th=[I.open(OUT+'agenda_%d.jpg'%i).resize((240,300)) for i in range(1,n+1)]
 sh=I.new('RGB',(250*5,610),'white')
 for k,t in enumerate(th): sh.paste(t,((k%5)*250,(k//5)*310))
-sh.save(S+'/sheet4.jpg'); print('ok')
+sh.save(S+'/sheet5.jpg'); print('ok')
