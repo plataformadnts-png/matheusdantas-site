@@ -71,7 +71,7 @@ light_step(4,'O que não fazer','Não baixe o preço pra *compensar* a vitrine.'
 im,d=dark_text('Quer apresentar sua consulta *do jeito certo?*','Comenta VALOR que eu te mando o roteiro do destaque "Como funciona" pra nutricionista.',6,n,'x',cta='Comenta VALOR')
 im.save(OUT+'valor_6.jpg',quality=93)
 
-story_photo(ph['nutri'],.5,.35,'HOJE 12H','Nutri: sua consulta não é cara. Ela está *mal explicada.*','O que eu mudaria no seu perfil antes de mexer no preço. Ativa o sininho.','story_0512.jpg')
+story_photo(ph['nutri'],.5,.35,'HOJE 18H','Nutri: sua consulta não é cara. Ela está *mal explicada.*','O que eu mudaria no seu perfil antes de mexer no preço. Ativa o sininho.','story_0512.jpg')
 
 from PIL import Image as I
 fs=['valor_%d.jpg'%i for i in range(1,7)]+['story_0512.jpg']
