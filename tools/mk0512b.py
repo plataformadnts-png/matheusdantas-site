@@ -61,21 +61,31 @@ def story_photo(photo,fx,fy,tag,title,sub,name):
     draw_rich(d,(70,y),sub,fs,W-140,(200,200,200),lh=1.4)
     im.convert('RGB').save(OUT+name,quality=93)
 
-def tw(text,i,n,name,size=46):
+FS=F(LORA_R,60)
+def tw(text,i,n,name,photo=None):
     im=Image.new('RGB',(W,H),OFF); im.paste(HDR,(0,40)); d=ImageDraw.Draw(im)
-    f=F(LORA_R,size); th=measure(d,text,f,W-160,1.4)
-    draw_rich(d,(80,max(230,(H-th)//2)),text,f,W-160,(20,20,20),hlc=YEL_D,lh=1.4)
-    pagenum(d,i,n); im.save(OUT+name,quality=93)
-n=6
-tweet('4 coisas que fazem o paciente *seguir o seu perfil* e marcar consulta com outro médico.',ph['medphone'],.5,.35,1,n,'outro_1.jpg')
-tw('1. Você só posta conteúdo técnico.\n\nExplica hormônio, explica GLP-1, explica exame.\n\nO paciente aprende com você, mas não descobre *como é ser atendido* por você.\n\nInformação ele acha em qualquer lugar. Atendimento, não.',2,n,'outro_2.jpg')
-tw('2. Sua identidade parece improvisada.\n\nCada post com uma fonte, uma cor, um template diferente.\n\nO paciente não sabe explicar, mas sente: *parece mais barato.*\n\nE quem parece mais barato vira opção, não escolha.',3,n,'outro_3.jpg')
-tw('3. Ninguém vê o seu processo.\n\nComo é a primeira consulta, quanto tempo dura, como é o acompanhamento depois.\n\nQuem não enxerga o caminho *tem medo de começar.*\n\nE escolhe o médico que mostrou.',4,n,'outro_4.jpg')
-tw('4. Você nunca diz o próximo passo.\n\nPost bom, comentário elogiando, e nenhuma chamada.\n\nO paciente salva, pensa "um dia eu marco" e esquece.\n\n*Todo post precisa de uma porta:* comentar, chamar no direct, agendar.',5,n,'outro_5.jpg')
-tw('Seguidor não é paciente.\n\nO que transforma um no outro é um perfil que mostra *quem você atende, como você atende e por onde começar.*\n\nComenta PERFIL que eu te mando o checklist pra revisar o seu hoje.',6,n,'outro_6.jpg')
+    if photo is not None:
+        y=draw_rich(d,(90,300),text,FS,W-180,(20,20,20),hlc=(20,20,20),lh=1.22)+70
+        im.paste(place(photo,W-180,int((W-180)*.56),.5,.4),(90,y))
+    else:
+        th=measure(d,text,FS,W-180,1.22); draw_rich(d,(90,max(300,(H-th)//2+40)),text,FS,W-180,(20,20,20),hlc=(20,20,20),lh=1.22)
+    im.save(OUT+name,quality=93)
+T=[
+'7 coisas que impedem seu consultório de ter agenda cheia pelo Instagram.',
+'Você posta toda semana, tem seguidor novo, recebe elogio nos comentários.\n\nMas, quando olha a agenda, os horários continuam vagos.\n\nExistem gargalos que estão travando o seu perfil.',
+'1. Sua bio não diz quem você atende.\n\n"Médica | Amo cuidar de pessoas" não faz ninguém parar.\n\nO paciente precisa se reconhecer na primeira linha.',
+'2. O direct fica sem resposta.\n\nA pessoa pergunta, espera dois dias e marca com quem respondeu primeiro.\n\nA consulta morre no silêncio da caixa de mensagens.',
+'3. Você só posta conteúdo técnico.\n\nO paciente aprende com você, mas não descobre como é ser atendido por você.\n\nInformação ele acha em qualquer lugar.',
+'4. Sua identidade parece improvisada.\n\nCada post com uma fonte, uma cor, um template.\n\nO paciente não sabe explicar, mas sente que parece mais barato.',
+'5. Ninguém vê o seu processo.\n\nComo é a primeira consulta, quanto tempo dura, como é o acompanhamento.\n\nQuem não enxerga o caminho tem medo de começar.',
+'6. A consulta é apresentada só pelo preço.\n\nSem explicar o que está incluído, o paciente compara a única coisa que entende.\n\nE a conversa vira pedido de desconto.',
+'7. Nenhum post diz o próximo passo.\n\nO paciente salva, pensa "um dia eu marco" e esquece.\n\nTodo post precisa de uma porta.',
+'Mais seguidor não resolve gargalo.\n\nAntes de investir em tráfego, arrume o caminho que o paciente percorre até agendar.\n\nComenta AGENDA que eu te mando o checklist dos 7 pontos.',
+]
+n=len(T)
+for k,t in enumerate(T): tw(t,k+1,n,'agenda_%d.jpg'%(k+1),ph['medphone'] if k==0 else None)
 from PIL import Image as I
-fs=['outro_%d.jpg'%i for i in range(1,7)]
-th=[I.open(OUT+f).resize((320,400)) for f in fs]
-sh=I.new('RGB',(330*6,400),'white')
-for k,t in enumerate(th): sh.paste(t,(k*330,0))
-sh.save(S+'/sheet3.jpg'); print('ok')
+th=[I.open(OUT+'agenda_%d.jpg'%i).resize((240,300)) for i in range(1,n+1)]
+sh=I.new('RGB',(250*5,610),'white')
+for k,t in enumerate(th): sh.paste(t,((k%5)*250,(k//5)*310))
+sh.save(S+'/sheet4.jpg'); print('ok')
