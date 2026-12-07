@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>compor</title>
+<style>body{margin:0;background:#444;font:14px sans-serif;color:#fff}#g{display:flex;flex-wrap:wrap;gap:4px;padding:4px}#g img{width:194px;height:243px}</style></head>
+<body><div id="g"></div>
+<script>
+// ?s=bg|overlay,bg|overlay,...  (overlay optional). Composites 1080x1350 JPEGs.
+// When framed or opened, posts {mdFiles} to parent/opener (origin from ?to).
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const specs = (q.get('s') || '').split(',').filter(Boolean);
+  const prefix = q.get('n') || 'slide';
+  const load = async (u) => {
+    const r = await fetch(u, { mode: 'cors' });
+    return createImageBitmap(await r.blob());
+  };
+  const out = [];
+  for (let i = 0; i < specs.length; i++) {
+    const [bg, ov] = specs[i].split('|');
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350;
+    const x = c.getContext('2d');
+    x.fillStyle = '#0b0b0b'; x.fillRect(0, 0, 1080, 1350);
+    const b = await load(bg);
+    const s = Math.max(1080 / b.width, 1350 / b.height);
+    const w = b.width * s, h = b.height * s;
+    x.drawImage(b, (1080 - w) / 2, (1350 - h) / 2, w, h);
+    if (ov) x.drawImage(await load(ov), 0, 0, 1080, 1350);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.93));
+    out.push({ name: prefix + '_' + (i + 1) + '.jpg', type: 'image/jpeg', buf: await blob.arrayBuffer() });
+    const im = document.createElement('img'); im.src = URL.createObjectURL(blob); document.getElementById('g').appendChild(im);
+  }
+  window.__out = out;
+  const t = window.opener || (window.parent !== window ? window.parent : null);
+  if (t) t.postMessage({ mdFiles: out }, q.get('to') || 'https://business.facebook.com');
+  document.title = 'pronto';
+})();
+</script>
+</body></html>
