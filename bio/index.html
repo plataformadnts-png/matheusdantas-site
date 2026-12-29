@@ -43,13 +43,13 @@ header p{margin-top:12px;font-size:1rem;line-height:1.4;max-width:21em;text-wrap
 nav{display:grid;gap:10px;margin-top:20px}
 .bt{position:relative;display:flex;align-items:center;gap:13px;min-height:82px;padding:14px 16px;border-radius:18px;overflow:hidden;background:var(--carvao);box-shadow:inset 0 0 0 1px var(--linha);font-weight:750;font-size:1.0625rem;line-height:1.18;letter-spacing:-.005em;transition:transform .16s cubic-bezier(.2,.7,.3,1)}
 .bt>*{position:relative}
-.bt img{position:absolute;right:0;top:0;height:100%;width:46%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 78%);mask-image:linear-gradient(90deg,transparent 8%,#000 78%);transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.bt img{position:absolute;right:0;top:0;height:100%;width:46%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 14%,#000 84%);mask-image:linear-gradient(90deg,transparent 14%,#000 84%);transition:transform .5s cubic-bezier(.2,.7,.3,1)}
 .bt span{text-shadow:0 0 10px var(--carvao),0 0 4px var(--carvao)}
 .wa{width:28px;height:28px;flex:none;color:var(--ambar)}
 .falar{background:var(--ambar);color:#120d02;box-shadow:none}
 .falar .wa{color:inherit}
 .falar span{text-shadow:none}
-.falar img{width:auto;height:118%;right:14px;-webkit-mask-image:none;mask-image:none}
+.falar img{width:auto;height:118%;right:0;-webkit-mask-image:none;mask-image:none}
 .bt:active,.site:active{transform:scale(.975)}
 .site{display:block;margin-top:26px;border-radius:18px;overflow:hidden;background:var(--carvao);box-shadow:inset 0 0 0 1px var(--linha);transition:transform .16s cubic-bezier(.2,.7,.3,1)}
 .site img{width:100%;height:auto}
@@ -59,6 +59,7 @@ nav{display:grid;gap:10px;margin-top:20px}
 .site svg{width:24px;flex:none;color:var(--ambar)}
 footer{margin-top:24px;text-align:center;font-size:.9375rem;color:var(--areia)}
 footer a{display:inline-block;padding:10px 14px}
+@media (max-width:374px){.bt{font-size:.95rem;gap:10px;padding:14px 12px}.wa{width:24px;height:24px}.falar img{right:-22px}}
 @media (hover:hover){.bt:hover img{transform:scale(1.04)}.falar:hover img{transform:none}.bt:hover,.site:hover{box-shadow:inset 0 0 0 1px var(--ambar)}footer a:hover{color:var(--papel)}}
 @media (min-width:960px){
   .pagina{max-width:none;display:grid;grid-template-columns:1fr minmax(480px,42vw);min-height:100vh}
@@ -95,12 +96,12 @@ footer a{display:inline-block;padding:10px 14px}
         <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span>PRECISO MOVIMENTAR<br>MEU PERFIL</span>
       </a>
       <a class="bt falar" href="https://wa.me/5521979514356?text=Ol%C3%A1%20Matheus%21%20Vim%20pelo%20seu%20Instagram%20e%20quero%20falar%20com%20voc%C3%AA.">
-        <img src="falar.webp" alt="" width="343" height="320">
+        <img src="falar.webp" alt="" width="446" height="320">
         <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg><span>QUERO FALAR<br>COM O MATHEUS</span>
       </a>
     </nav>
     <a class="site" href="https://matheusdantas.pages.dev/">
-      <img src="site.webp" alt="" width="1000" height="538" loading="lazy">
+      <img src="site.webp" alt="" width="1000" height="501" loading="lazy">
       <div><p><b>CONHEÇA MEU SITE</b><small>Trabalhos, depoimentos e valores</small></p>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </a>
